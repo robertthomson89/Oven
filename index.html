@@ -261,15 +261,15 @@ const MODES = {
   Proof:['Dough proving','Let dough rise','dough',50],
   PreHeating:['Preheating','Heat up fast before cooking','preheat',275]
 };
-const DEFAULT_KEYS = ['TopBottomHeating','HotAir','PizzaSetting','BottomHeating','HotAirGrilling','PreHeating'].map(k => P+k);
+const DEFAULT_KEYS = ['HotAir','TopBottomHeating','PizzaSetting','BottomHeating','HotAirGrilling','PreHeating'].map(k => P+k);
 const tail = k => String(k||'').split('.').pop();
 const nice = s => tail(s).replace(/([a-z])([A-Z])/g,'$1 $2');
 const meta = (key, apiName) => { const m = MODES[tail(key)]; return m ? {name:m[0], desc:m[1], ico:m[2], max:m[3]} : {name:apiName || nice(key), desc:'', ico:'oven', max:null}; };
 
 const T_PRESETS = [140,160,180,200,220,250];
 const D_PRESETS = [0,15,30,45,60,90];
-let programs = [], program = store.get('program'), limits = store.get('limits') || {};
-let temp = store.get('temp') || 180, dur = store.get('dur') ?? 30, tMin = 30, tMax = 275, tStep = 5;
+let programs = [], program = P+'HotAir', limits = store.get('limits') || {};
+let temp = store.get('temp') || 180, dur = 0, tMin = 30, tMax = 275, tStep = 5;
 let haId = store.get('haId'), pollTimer = null, deviceAbort = false, busy = false, running = false, powerOn = false, toastTimer;
 
 function show(ids){ ['setup','device','control','bar'].forEach(i => $(i).classList.toggle('hidden', !ids.includes(i))); }
@@ -357,7 +357,7 @@ function renderSet(){
   $('startTitle').textContent = 'Start · ' + temp + '°C';
   $('startSub').textContent = (dur ? dur + ' min' : 'No timer') + ' · ' + m.name;
   $('offSub').textContent = running ? 'Stop programme' : (powerOn ? 'Switch to standby' : 'Already off');
-  store.set('temp', temp); store.set('dur', dur); store.set('program', program);
+  store.set('temp', temp);
 }
 function clampTemp(){ temp = Math.min(tMax, Math.max(tMin, Math.round(temp / tStep) * tStep)); }
 
@@ -377,8 +377,10 @@ async function loadAppliances(){
 }
 async function loadPrograms(){
   try { const d = await api('GET', `/homeappliances/${haId}/programs/available`); programs = (d.programs || []).map(p => ({key:p.key, name:p.name})); } catch { programs = []; }
+  // CircoTherm always first, even if the oven leaves it out of its list
+  if(programs.length){ programs = programs.filter(p => p.key !== P+'HotAir'); programs.unshift({key:P+'HotAir'}); }
   const keys = (programs.length ? programs : DEFAULT_KEYS.map(key => ({key}))).map(p => p.key);
-  if(!keys.includes(program)) program = keys.includes(P+'TopBottomHeating') ? P+'TopBottomHeating' : keys[0];
+  if(!keys.includes(program)) program = keys[0];
   renderModes(); await loadLimits();
 }
 async function loadLimits(){
