@@ -201,7 +201,7 @@ select.input{appearance:none;-webkit-appearance:none}
     <input type="checkbox" class="switch" id="fast">
   </label>
 
-  <div class="foot"><button id="signOutBtn">Sign out</button></div>
+  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 8</span></div>
 </main>
 
 <div class="bar hidden" id="bar">
@@ -481,17 +481,18 @@ $('startBtn').addEventListener('click', () => {
   const name = meta(program).name;
   act(async () => {
     const start = () => api('PUT', `/homeappliances/${haId}/programs/active`, {key:program, options});
-    try { await start(); return; } catch(e){ if(/RemoteStart|remote/i.test((e.key||'') + e.message) || e.message === 'auth') throw e; }
-    // Some ovens only accept a programme once they're switched on: wake it and try again
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    // Neff ovens often refuse a programme while in standby: switch on first
     if(!powerOn){
-      try { await api('PUT', `/homeappliances/${haId}/settings/BSH.Common.Setting.PowerState`, {key:'BSH.Common.Setting.PowerState', value:'BSH.Common.EnumType.PowerState.On'}); } catch {}
-      await new Promise(r => setTimeout(r, 2500));
+      try { await api('PUT', `/homeappliances/${haId}/settings/BSH.Common.Setting.PowerState`, {key:'BSH.Common.Setting.PowerState', value:'BSH.Common.EnumType.PowerState.On'}); powerOn = true; await wait(3000); } catch {}
     }
-    try { await start(); }
-    catch(e){
-      if(reported.length && !reported.includes(program)) throw new Error(`Your oven doesn't accept ${name} through Home Connect. Pick another mode.`);
-      throw new Error(`The oven wouldn't start ${name} at ${temp}°C. Check the oven shows Remote Start, then try again. (${e.message})`);
+    let last;
+    for(let i = 0; i < 2; i++){
+      try { await start(); return; }
+      catch(e){ last = e; if(e.message === 'auth' || /RemoteStart/i.test(e.key||'')) throw e; await wait(3000); }
     }
+    if(reported.length && !reported.includes(program)) throw new Error(`Your oven doesn't accept ${name} through Home Connect. Pick another mode. (${last.key || last.message})`);
+    throw new Error(`The oven wouldn't start ${name} at ${temp}°C: ${last.message}${last.key ? ' [' + last.key + ']' : ''}`);
   }, `Started ${name} at ${temp}°C.`);
 });
 $('offBtn').addEventListener('click', () => act(async () => {
