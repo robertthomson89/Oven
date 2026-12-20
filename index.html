@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oven">
-<meta name="theme-color" content="#0e0d0c">
+<meta name="theme-color" content="#16100c">
 <title>Oven</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9a23b'/%3E%3Crect x='14' y='16' width='36' height='32' rx='5' fill='none' stroke='%23161412' stroke-width='4'/%3E%3Cpath d='M22 27h20M22 37h20' stroke='%23161412' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e9a23b'/%3E%3Crect x='14' y='16' width='36' height='32' rx='5' fill='none' stroke='%23161412' stroke-width='4'/%3E%3Cpath d='M22 27h20M22 37h20' stroke='%23161412' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0e0d0c; --surface:#181715; --raised:#211f1c; --line:#2c2925; --line2:#3a3631;
+  --bg:#16100c; --surface:#231915; --raised:#2e221c; --line:#3a2a22; --line2:#4a362b;
   --ink:#f5f1eb; --mute:#a39b91; --faint:#6f685f;
   --amber:#e9a23b; --amber-ink:#1a1208; --amber-soft:#e9a23b1f;
   --red:#d9534a; --green:#6cc99a;
@@ -35,7 +35,7 @@ button:disabled{opacity:.4;cursor:default}
 h2{font-size:14px;font-weight:600;margin:12px 2px 7px;color:var(--mute)}
 
 /* status */
-.status{position:relative;background:linear-gradient(180deg,#1d1b18,#151412);border:1px solid var(--line);border-radius:22px;padding:14px 16px;overflow:hidden}
+.status{position:relative;background:radial-gradient(120% 90% at 50% 110%,#5a1e08 0%,#2a120a 45%,#140c08 100%);border:1px solid #4a2a1a;border-radius:22px;padding:14px 16px;overflow:hidden}
 .status::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,#ff7a2a55,transparent);opacity:0;transition:opacity .8s;pointer-events:none}
 .status.on::after{opacity:1}
 .status-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -88,7 +88,7 @@ h2{font-size:14px;font-weight:600;margin:12px 2px 7px;color:var(--mute)}
 .switch:checked{background:var(--amber)}.switch:checked::after{transform:translateX(18px)}
 
 /* action bar */
-.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(180deg,#0e0d0c00,#0e0d0cf2 30%);z-index:5}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(180deg,#16100c00,#16100cf2 30%);z-index:5}
 .bar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
 .act{border-radius:18px;padding:10px 16px;text-align:left;min-height:58px;display:flex;flex-direction:column;justify-content:center}
 .act b{font-size:16px;font-weight:700;line-height:1.2}
