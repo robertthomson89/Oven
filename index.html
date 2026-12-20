@@ -4,156 +4,276 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oven">
-<meta name="theme-color" content="#16100c">
+<meta name="theme-color" content="#0e0d0c">
 <title>Oven</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9a23b'/%3E%3Crect x='14' y='16' width='36' height='32' rx='5' fill='none' stroke='%23161412' stroke-width='4'/%3E%3Cpath d='M22 27h20M22 37h20' stroke='%23161412' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e9a23b'/%3E%3Crect x='14' y='16' width='36' height='32' rx='5' fill='none' stroke='%23161412' stroke-width='4'/%3E%3Cpath d='M22 27h20M22 37h20' stroke='%23161412' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#16100c;--card:#231915;--line:#3a2a22;--ink:#f6ede6;--mute:#b9a598;--hot:#ff6a2b;--glow:#ffb36b;--ok:#5fd39a;--bad:#ff5b5b}
+:root{
+  color-scheme:dark;
+  --bg:#0e0d0c; --surface:#181715; --raised:#211f1c; --line:#2c2925; --line2:#3a3631;
+  --ink:#f5f1eb; --mute:#a39b91; --faint:#6f685f;
+  --amber:#e9a23b; --amber-ink:#1a1208; --amber-soft:#e9a23b1f;
+  --red:#d9534a; --green:#6cc99a;
+  --r:22px;
+}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:560px;margin:0 auto}
-h1,h2,.big{font-family:"Space Grotesk",system-ui,sans-serif}
-h1{font-size:28px;margin:0;line-height:1.1}
-h2{font-size:18px;margin:0 0 10px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.muted{color:var(--mute);font-size:14px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 130px);max-width:620px;margin:0 auto}
 button,select,input{font:inherit;color:inherit}
-button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#2e221c;padding:0 16px;font-weight:600;cursor:pointer}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-button.primary{background:var(--hot);border-color:var(--hot);color:#1a0d05}
-button.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
-button.ghost{background:transparent;min-height:40px;font-size:14px}
-button:disabled{opacity:.45}
-input,select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#1b1410;padding:0 12px;font-size:16px}
-label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 0}
-.window{position:relative;border-radius:22px;padding:22px 18px;background:radial-gradient(120% 90% at 50% 110%,#5a1e08 0%,#2a120a 45%,#140c08 100%);border:1px solid #4a2a1a;overflow:hidden;text-align:center}
-.window.on{background:radial-gradient(120% 90% at 50% 110%,#ff7a2e 0%,#a3330d 40%,#2a120a 100%);box-shadow:0 0 50px -10px #ff6a2b88 inset}
-.window .big{font-size:64px;line-height:1;font-weight:700}
-.window .sub{color:#ffd9bf;font-size:15px;margin-top:6px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.chip{font-size:13px;padding:5px 10px;border-radius:99px;background:#0006;border:1px solid #fff2}
-.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}
-.stepper{display:flex;align-items:center;gap:8px}
-.stepper button{width:56px;flex:none;font-size:22px}
-.stepper output{flex:1;text-align:center;font:700 34px "Space Grotesk",sans-serif}
-.code{font:700 34px "Space Grotesk",monospace;letter-spacing:4px;text-align:center;padding:12px;border:2px dashed var(--hot);border-radius:14px;margin:12px 0}
-a{color:var(--glow)}
-.msg{padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:15px}
-.msg.err{background:#3a1414;border:1px solid #6a2424}
-.msg.info{background:#2a2416;border:1px solid #5a4a24}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
 .hidden{display:none!important}
-@media(prefers-reduced-motion:no-preference){.window.on .big{animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{text-shadow:0 0 24px #ffb36b}}}
+.label{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+h2{font-size:17px;font-weight:600;margin:26px 2px 12px}
+
+/* status */
+.status{position:relative;background:linear-gradient(180deg,#1d1b18,#151412);border:1px solid var(--line);border-radius:28px;padding:20px 20px 18px;overflow:hidden}
+.status::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,#ff7a2a55,transparent);opacity:0;transition:opacity .8s;pointer-events:none}
+.status.on::after{opacity:1}
+.status-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill-btn{height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.pill-btn svg{width:16px;height:16px}
+.pill-btn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reading{display:flex;align-items:baseline;gap:14px;margin:14px 0 4px;position:relative;z-index:1}
+.temp{font-size:76px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.temp sup{font-size:28px;font-weight:500;letter-spacing:0;color:var(--mute);vertical-align:top;position:relative;top:10px;margin-left:2px}
+.state{font-size:19px;font-weight:500}
+.state small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
+.progress{height:4px;border-radius:4px;background:var(--line);margin:14px 0 2px;overflow:hidden;position:relative;z-index:1}
+.progress i{display:block;height:100%;width:0;background:var(--amber);border-radius:4px;transition:width .6s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:99px;background:#ffffff0d;font-size:13.5px;font-weight:500}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.chip.ok .dot{background:var(--green)}.chip.warn .dot{background:var(--red)}
+.chip.muted{color:var(--mute)}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;display:flex;flex-direction:column;gap:10px;min-height:118px;transition:background .15s,border-color .15s,transform .1s}
+.mode:active{transform:scale(.98)}
+.mode .ico{width:34px;height:34px;border-radius:10px;background:var(--raised);display:grid;place-items:center;color:var(--amber)}
+.mode .ico svg{width:20px;height:20px}
+.mode b{font-size:15.5px;font-weight:600;line-height:1.25}
+.mode span{font-size:13px;color:var(--mute);line-height:1.35}
+.mode[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.mode[aria-pressed=true] span{color:#3d2a0e}
+.mode[aria-pressed=true] .ico{background:#00000014;color:var(--amber-ink)}
+.modes .wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}
+.modes .wide>div{display:flex;flex-direction:column;gap:2px}
+
+/* setpoints */
+.dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:400px){.dials{grid-template-columns:1fr}}
+.dial{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stepper{display:flex;align-items:center;justify-content:space-between;margin:10px 0 12px}
+.round{width:42px;height:42px;border-radius:50%;background:var(--raised);border:1px solid var(--line2);display:grid;place-items:center;flex:none}
+.round svg{width:18px;height:18px}
+.value{font-size:24px;font-weight:600;letter-spacing:-.02em;text-align:center;flex:1;white-space:nowrap}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.preset{height:40px;border-radius:12px;background:var(--raised);font-size:14.5px;font-weight:500;border:1px solid transparent}
+.preset[aria-pressed=true]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:10px}
+.toggle div b{display:block;font-weight:600;font-size:15px}.toggle div span{font-size:13px;color:var(--mute)}
+.switch{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:99px;background:var(--line2);position:relative;flex:none;margin:0;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch:checked{background:var(--amber)}.switch:checked::after{transform:translateX(20px)}
+
+/* action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(180deg,#0e0d0c00,#0e0d0cf2 30%);z-index:5}
+.bar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+.act{border-radius:20px;padding:13px 18px;text-align:left;min-height:68px;display:flex;flex-direction:column;justify-content:center}
+.act b{font-size:18px;font-weight:700;line-height:1.2}
+.act span{font-size:13px;opacity:.75;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act.go{background:var(--amber);color:var(--amber-ink)}
+.act.off{background:var(--red);color:#fff}
+
+/* toast */
+.toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 100px);max-width:588px;margin:0 auto;padding:13px 16px;border-radius:16px;background:#2a2622;border:1px solid var(--line2);font-size:14.5px;z-index:6;box-shadow:0 10px 30px #0008}
+.toast.err{background:#3a1b18;border-color:#5e2a25}
+
+/* sign-in */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:24px 20px;margin-top:8vh}
+.panel h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:14px 0 6px}
+.panel p{color:var(--mute);margin:0 0 18px;font-size:15px}
+.panel .mark{width:52px;height:52px;border-radius:14px;background:var(--amber);display:grid;place-items:center;color:var(--amber-ink)}
+.field{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:14px 0 6px}
+.input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);padding:0 14px;font-size:16px}
+.big-btn{width:100%;height:54px;border-radius:16px;background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:17px;margin-top:18px;display:grid;place-items:center;text-decoration:none}
+.link-btn{width:100%;height:46px;color:var(--mute);margin-top:6px;font-size:15px}
+details summary{color:var(--mute);font-size:14px;margin-top:16px;cursor:pointer}
+.code{font-size:34px;font-weight:700;letter-spacing:.2em;text-align:center;padding:16px;border:1px dashed var(--amber);border-radius:16px;color:var(--amber);margin:4px 0 0}
+.wait{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:14px;margin-top:16px}
+.wait i{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--amber);border-radius:50%;animation:spin .8s linear infinite}
+select.input{appearance:none;-webkit-appearance:none}
+.picker{margin-top:12px}
+.foot{display:flex;justify-content:center;margin-top:26px}
+.foot button{color:var(--faint);font-size:14px;height:40px;padding:0 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title">Oven</h1>
-  <button class="ghost hidden" id="refreshBtn" aria-label="Refresh status">Refresh</button>
-</header>
 
-<div id="msg" class="msg hidden" role="status"></div>
-
-<!-- Setup: client ID -->
-<section id="setup" class="card hidden">
-  <h2>Connect to Home Connect</h2>
-  <p class="muted">Paste the Client ID from your app at developer.home-connect.com. It's stored only on this phone.</p>
-  <label for="clientId">Client ID</label>
-  <input id="clientId" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <details style="margin-top:12px"><summary class="muted">Advanced</summary>
-    <label for="clientSecret">Client secret (optional, only if staying signed in fails)</label>
-    <input id="clientSecret" type="password" autocomplete="off">
+<!-- Sign in -->
+<section id="setup" class="panel hidden">
+  <div class="mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 15h10"/></svg></div>
+  <h1>Connect your oven</h1>
+  <p>Paste the Client ID of your Device Flow app from developer.home-connect.com. It stays on this phone.</p>
+  <label class="field" for="clientId">Client ID</label>
+  <input class="input" id="clientId" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <details><summary>Advanced</summary>
+    <label class="field" for="clientSecret">Client secret (only if you get signed out daily)</label>
+    <input class="input" id="clientSecret" type="password" autocomplete="off">
   </details>
-  <div class="row" style="margin-top:16px"><button class="primary" id="signInBtn">Sign in</button></div>
+  <button class="big-btn" id="signInBtn">Sign in with Home Connect</button>
 </section>
 
-<!-- Device code step -->
-<section id="device" class="card hidden">
-  <h2>Approve on Home Connect</h2>
-  <p class="muted">Tap the button, sign in with your Home Connect account and approve access. If asked for a code, enter:</p>
+<section id="device" class="panel hidden">
+  <div class="mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></div>
+  <h1>Approve access</h1>
+  <p>Open Home Connect, sign in and approve. If it asks for a code, enter this one, then come back here.</p>
   <div class="code" id="userCode"></div>
-  <div class="row"><a id="verifyLink" target="_blank" rel="noopener"><button class="primary" style="width:100%">Open Home Connect sign-in</button></a></div>
-  <p class="muted" id="deviceWait" style="text-align:center">Waiting for approval…</p>
-  <div class="row"><button class="ghost" id="cancelDevice">Cancel</button></div>
+  <a class="big-btn" id="verifyLink" target="_blank" rel="noopener">Open Home Connect</a>
+  <div class="wait"><i></i> Waiting for approval</div>
+  <button class="link-btn" id="cancelDevice">Cancel</button>
 </section>
 
-<!-- Appliance picker -->
-<section id="picker" class="card hidden">
-  <label for="appliance">Oven</label>
-  <select id="appliance"></select>
-</section>
-
-<!-- Main control -->
+<!-- Control -->
 <main id="control" class="hidden">
-  <div class="window" id="window">
-    <div class="big" id="curTemp">--</div>
-    <div class="sub" id="stateLine">Loading…</div>
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <div class="row" style="margin:14px 0">
-    <button id="powerBtn">Turn on</button>
-    <button class="danger" id="stopBtn">Stop</button>
-  </div>
-
-  <section class="card">
-    <h2>Start cooking</h2>
-    <label for="program">Heating mode</label>
-    <select id="program"></select>
-    <label>Temperature</label>
-    <div class="stepper">
-      <button id="tDown" aria-label="Lower temperature">−</button>
-      <output id="tVal">180°C</output>
-      <button id="tUp" aria-label="Raise temperature">+</button>
+  <section class="status" id="status">
+    <div class="status-top">
+      <span class="label" id="ovenName">Neff oven</span>
+      <button class="pill-btn" id="refreshBtn" aria-label="Refresh status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Refresh
+      </button>
     </div>
-    <label for="dur">Timer (minutes, blank for no timer)</label>
-    <input id="dur" type="number" inputmode="numeric" min="1" max="1440" placeholder="No timer">
-    <label style="display:flex;align-items:center;gap:10px;color:var(--ink)"><input id="fast" type="checkbox" style="width:24px;min-height:24px"> Fast preheat</label>
-    <div class="row" style="margin-top:14px"><button class="primary" id="startBtn">Start</button></div>
-    <p class="muted" style="margin-bottom:0">Remote Start must be switched on at the oven before each use.</p>
+    <div class="reading">
+      <div class="temp" id="curTemp">--<sup>°C</sup></div>
+      <div class="state" id="stateLine">Connecting<small id="stateSub"></small></div>
+    </div>
+    <div class="progress hidden" id="progress"><i id="progressBar"></i></div>
+    <div class="chips" id="chips"></div>
   </section>
+  <div class="picker hidden" id="pickerWrap">
+    <label class="field" for="appliance">Oven</label>
+    <select class="input" id="appliance"></select>
+  </div>
 
-  <div class="row"><button class="ghost" id="signOutBtn">Sign out</button></div>
+  <h2>Cooking mode</h2>
+  <div class="modes" id="modes"></div>
+
+  <div class="dials">
+    <div class="dial">
+      <div class="label">Target temperature</div>
+      <div class="stepper">
+        <button class="round" id="tDown" aria-label="Lower temperature"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <div class="value" id="tVal">180°C</div>
+        <button class="round" id="tUp" aria-label="Raise temperature"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <div class="presets" id="tPresets"></div>
+    </div>
+    <div class="dial">
+      <div class="label">Timer</div>
+      <div class="stepper">
+        <button class="round" id="dDown" aria-label="Shorter timer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <div class="value" id="dVal">30 min</div>
+        <button class="round" id="dUp" aria-label="Longer timer"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <div class="presets" id="dPresets"></div>
+    </div>
+  </div>
+
+  <label class="toggle hidden" id="fastWrap">
+    <div><b>Fast preheat</b><span>Reach temperature sooner</span></div>
+    <input type="checkbox" class="switch" id="fast">
+  </label>
+
+  <div class="foot"><button id="signOutBtn">Sign out</button></div>
 </main>
+
+<div class="bar hidden" id="bar">
+  <div class="bar-in">
+    <button class="act go" id="startBtn"><b id="startTitle">Start · 180°C</b><span id="startSub">30 min · Top/bottom heat</span></button>
+    <button class="act off" id="offBtn"><b>Turn off</b><span id="offSub">Stop programme</span></button>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
 const API = 'https://api.home-connect.com';
 const CT = 'application/vnd.bsh.sdk.v1+json';
+const P = 'Cooking.Oven.Program.HeatingMode.';
 const $ = id => document.getElementById(id);
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem('oven.'+k)); } catch { return null; } },
   set(k,v){ try { v==null ? localStorage.removeItem('oven.'+k) : localStorage.setItem('oven.'+k, JSON.stringify(v)); } catch {} }
 };
-const NAMES = {
-  'Cooking.Oven.Program.HeatingMode.HotAir':'CircoTherm (fan)',
-  'Cooking.Oven.Program.HeatingMode.HotAirEco':'CircoTherm Eco',
-  'Cooking.Oven.Program.HeatingMode.HotAirGrilling':'CircoTherm + grill',
-  'Cooking.Oven.Program.HeatingMode.TopBottomHeating':'Top and bottom heat',
-  'Cooking.Oven.Program.HeatingMode.TopBottomHeatingEco':'Top and bottom heat Eco',
-  'Cooking.Oven.Program.HeatingMode.BottomHeating':'Bottom heat',
-  'Cooking.Oven.Program.HeatingMode.PizzaSetting':'Pizza',
-  'Cooking.Oven.Program.HeatingMode.SlowCook':'Slow cook',
-  'Cooking.Oven.Program.HeatingMode.IntensiveHeat':'Intensive heat',
-  'Cooking.Oven.Program.HeatingMode.KeepWarm':'Keep warm',
-  'Cooking.Oven.Program.HeatingMode.PreheatOvenware':'Warm plates',
-  'Cooking.Oven.Program.HeatingMode.FrozenHeatupSpecial':'Frozen food',
-  'Cooking.Oven.Program.HeatingMode.Desiccation':'Drying',
-  'Cooking.Oven.Program.HeatingMode.Defrost':'Defrost',
-  'Cooking.Oven.Program.HeatingMode.Proof':'Dough proving',
-  'Cooking.Oven.Program.HeatingMode.PreHeating':'Preheat'
-};
-const DEFAULT_PROGRAMS = ['Cooking.Oven.Program.HeatingMode.HotAir','Cooking.Oven.Program.HeatingMode.TopBottomHeating','Cooking.Oven.Program.HeatingMode.PizzaSetting','Cooking.Oven.Program.HeatingMode.PreHeating'];
-const short = s => s ? String(s).split('.').pop().replace(/([a-z])([A-Z])/g,'$1 $2') : '';
-let temp = store.get('temp') || 180, tMin = 30, tMax = 275, tStep = 5;
-let haId = store.get('haId'), pollTimer = null, deviceAbort = false, busy = false;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function show(ids){ ['setup','device','picker','control','refreshBtn'].forEach(i => $(i).classList.toggle('hidden', !ids.includes(i))); }
-function say(text, kind='err'){ const m=$('msg'); if(!text){m.classList.add('hidden');return;} m.textContent=text; m.className='msg '+kind; }
+// icons
+const I = {
+  topbottom:'<path d="M4 5h16M4 19h16"/><path d="M7 9c1.5 1 3 1 4.5 0s3-1 4.5 0" opacity=".6"/>',
+  fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-6 3-6s2 3-1 6M14 12c4 0 6 1 6 3s-3 2-6-1M12 14c0 4-1 6-3 6s-2-3 1-6M10 12c-4 0-6-1-6-3s3-2 6 1"/>',
+  pizza:'<path d="M12 3 3 20h18z"/><circle cx="11" cy="14" r="1.2"/><circle cx="14" cy="11" r="1"/>',
+  bottom:'<path d="M4 19h16"/><path d="M7 15c1.5-1 3-1 4.5 0s3 1 4.5 0" opacity=".6"/>',
+  grill:'<path d="M4 5h16"/><path d="M6 5l1.5 4M10 5l1 4M14 5l-1 4M18 5l-1.5 4"/>',
+  grillfan:'<path d="M4 5h16M7 5l1 3M12 5v3M17 5l-1 3"/><circle cx="12" cy="15" r="1.5"/><path d="M12 13.5c0-2 .5-3 1.5-3M13.5 15c2 0 3 .5 3 1.5M12 16.5c0 2-.5 3-1.5 3M10.5 15c-2 0-3-.5-3-1.5"/>',
+  preheat:'<path d="M12 3v10"/><circle cx="12" cy="17" r="4"/><path d="M8 3h2M8 7h2"/>',
+  eco:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/>',
+  slow:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  warm:'<path d="M8 4c-1 2 1 3 0 5M12 4c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5"/><path d="M4 13h16l-2 6H6z"/>',
+  snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+  dough:'<path d="M4 16c0-4 3.5-7 8-7s8 3 8 7z"/><path d="M3 16h18v2H3z"/>',
+  dry:'<path d="M12 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/>',
+  plates:'<ellipse cx="12" cy="14" rx="9" ry="3"/><ellipse cx="12" cy="11" rx="9" ry="3"/>',
+  oven:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]||I.oven}</svg>`;
+
+// Neff names, descriptions, icons, typical max temps
+const MODES = {
+  TopBottomHeating:['Top/bottom heat','Conventional baking and roasting','topbottom',275],
+  HotAir:['CircoTherm hot air','Fan heat on several shelves','fan',275],
+  PizzaSetting:['Pizza setting','Crisp base, hot top','pizza',275],
+  BottomHeating:['Bottom heat','Browning bases, slow cooking','bottom',250],
+  GrillLargeArea:['Full-width grill','Grilling across the whole tray','grill',290],
+  GrillSmallArea:['Centre grill','Grilling smaller portions','grill',290],
+  HotAirGrilling:['Hot-air grilling','Grill with fan, for joints','grillfan',250],
+  HotAirEco:['CircoTherm Eco','Energy-saving fan heat','eco',250],
+  TopBottomHeatingEco:['Top/bottom Eco','Energy-saving conventional heat','eco',250],
+  IntensiveHeat:['Intensive heat','Extra bottom heat for crisp bases','bottom',250],
+  SlowCook:['Slow cook','Gentle low-temperature cooking','slow',120],
+  KeepWarm:['Keep warm','Hold food at serving temperature','warm',100],
+  PreheatOvenware:['Warm plates','Preheat dishes and plates','plates',70],
+  FrozenHeatupSpecial:['Frozen food','Ready meals and frozen products','snow',250],
+  Desiccation:['Drying','Dry fruit, herbs and mushrooms','dry',100],
+  Defrost:['Defrost','Gently thaw frozen food','snow',60],
+  Proof:['Dough proving','Let dough rise','dough',50],
+  PreHeating:['Preheating','Heat up fast before cooking','preheat',275]
+};
+const DEFAULT_KEYS = ['TopBottomHeating','HotAir','PizzaSetting','BottomHeating','HotAirGrilling','PreHeating'].map(k => P+k);
+const tail = k => String(k||'').split('.').pop();
+const nice = s => tail(s).replace(/([a-z])([A-Z])/g,'$1 $2');
+const meta = (key, apiName) => { const m = MODES[tail(key)]; return m ? {name:m[0], desc:m[1], ico:m[2], max:m[3]} : {name:apiName || nice(key), desc:'', ico:'oven', max:null}; };
+
+const T_PRESETS = [140,160,180,200,220,250];
+const D_PRESETS = [0,15,30,45,60,90];
+let programs = [], program = store.get('program'), limits = store.get('limits') || {};
+let temp = store.get('temp') || 180, dur = store.get('dur') ?? 30, tMin = 30, tMax = 275, tStep = 5;
+let haId = store.get('haId'), pollTimer = null, deviceAbort = false, busy = false, running = false, powerOn = false, toastTimer;
+
+function show(ids){ ['setup','device','control','bar'].forEach(i => $(i).classList.toggle('hidden', !ids.includes(i))); }
+function toast(text, err){ clearTimeout(toastTimer); const t = $('toast'); if(!text){ t.classList.add('hidden'); return; } t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); toastTimer = setTimeout(() => t.classList.add('hidden'), err ? 7000 : 3500); }
 
 // ---------- auth ----------
 async function form(path, params){
@@ -161,9 +281,7 @@ async function form(path, params){
   let j = {}; try { j = await r.json(); } catch {}
   return {ok:r.ok, status:r.status, j};
 }
-function saveTokens(j){
-  store.set('tok', {access:j.access_token, refresh:j.refresh_token || store.get('tok')?.refresh, exp:Date.now() + (j.expires_in||86400)*1000 - 60000});
-}
+function saveTokens(j){ store.set('tok', {access:j.access_token, refresh:j.refresh_token || store.get('tok')?.refresh, exp:Date.now() + (j.expires_in||86400)*1000 - 60000}); }
 async function refreshToken(){
   const t = store.get('tok'); if(!t?.refresh) return false;
   const p = {grant_type:'refresh_token', refresh_token:t.refresh};
@@ -177,14 +295,12 @@ async function token(){
   if(Date.now() < t.exp) return t.access;
   return (await refreshToken()) ? store.get('tok').access : null;
 }
-
 async function signIn(){
   const id = $('clientId').value.trim();
-  if(!id){ say('Paste your Client ID first.'); return; }
+  if(!id){ toast('Paste your Client ID first.', true); return; }
   store.set('clientId', id); store.set('secret', $('clientSecret').value.trim() || null);
-  say('');
   const r = await form('/security/oauth/device_authorization', {client_id:id, scope:'IdentifyAppliance Oven'});
-  if(!r.ok){ say('Home Connect refused the Client ID: ' + (r.j.error_description || r.j.error || r.status) + '. Check it was copied fully and that the app uses the Device Flow.'); return; }
+  if(!r.ok){ toast('Home Connect refused this Client ID (' + (r.j.error_description || r.j.error || r.status) + '). Check it was copied in full and the app uses Device Flow.', true); return; }
   const d = r.j;
   $('userCode').textContent = d.user_code || '';
   $('verifyLink').href = d.verification_uri_complete || d.verification_uri;
@@ -195,12 +311,12 @@ async function signIn(){
     await new Promise(res => setTimeout(res, interval));
     if(deviceAbort) return;
     const t = await form('/security/oauth/token', {grant_type:'device_code', device_code:d.device_code, client_id:id});
-    if(t.ok && t.j.access_token){ saveTokens(t.j); say(''); boot(); return; }
+    if(t.ok && t.j.access_token){ saveTokens(t.j); boot(); return; }
     const e = t.j.error;
     if(e === 'slow_down') interval += 5000;
-    else if(e !== 'authorization_pending'){ say('Sign-in failed: ' + (t.j.error_description || e || t.status)); show(['setup']); return; }
+    else if(e !== 'authorization_pending'){ toast('Sign-in failed: ' + (t.j.error_description || e || t.status), true); show(['setup']); return; }
   }
-  if(!deviceAbort){ say('The sign-in code expired. Try again.'); show(['setup']); }
+  if(!deviceAbort){ toast('The sign-in code expired. Try again.', true); show(['setup']); }
 }
 
 // ---------- API ----------
@@ -208,137 +324,160 @@ async function api(method, path, body){
   const tk = await token();
   if(!tk){ signedOut('Your sign-in has ended. Sign in again.'); throw new Error('auth'); }
   const r = await fetch(API + '/api' + path, {method, headers:{Authorization:'Bearer '+tk, Accept:CT, 'Accept-Language':'en-GB', ...(body?{'Content-Type':CT}:{})}, body: body ? JSON.stringify({data:body}) : undefined});
-  if(r.status === 401){ store.set('tok', {...store.get('tok'), exp:0}); }
+  if(r.status === 401) store.set('tok', {...store.get('tok'), exp:0});
   if(r.status === 204) return {};
   let j = {}; try { j = await r.json(); } catch {}
-  if(!r.ok){
-    const e = new Error(j.error?.description || ('Error ' + r.status));
-    e.status = r.status; e.key = j.error?.key; throw e;
-  }
+  if(!r.ok){ const e = new Error(j.error?.description || ('Error ' + r.status)); e.status = r.status; e.key = j.error?.key; throw e; }
   return j.data || {};
 }
 const explain = e => {
-  if(e.status === 409 || e.key === 'SDK.Error.RemoteStartNotActivated' || /remote/i.test(e.message)) return 'The oven said no: ' + e.message + ' Turn on Remote Start at the oven, then try again.';
-  if(e.status === 429) return 'Home Connect is limiting requests for a while. Wait a minute and try again.';
+  if(e.status === 409 || /RemoteStart|remote/i.test((e.key||'') + e.message)) return e.message + ' Press Remote Start on the oven, then try again.';
+  if(e.status === 429) return 'Home Connect is limiting requests. Wait a minute and try again.';
   return e.message;
 };
 
-// ---------- UI ----------
-function renderTemp(){ $('tVal').textContent = temp + '°C'; store.set('temp', temp); }
+// ---------- render ----------
+function renderModes(){
+  const list = programs.length ? programs : DEFAULT_KEYS.map(key => ({key}));
+  const odd = list.length % 2 === 1;
+  $('modes').innerHTML = list.map((p, i) => {
+    const m = meta(p.key, p.name);
+    const max = limits[p.key]?.max ?? m.max;
+    const wide = odd && i === list.length - 1;
+    const text = `<b>${esc(m.name)}</b><span>${esc([m.desc, max ? 'max ' + max + '°C' : ''].filter(Boolean).join(' · '))}</span>`;
+    return `<button class="mode${wide ? ' wide' : ''}" data-key="${esc(p.key)}" aria-pressed="${p.key === program}"><div class="ico">${svg(m.ico)}</div>${wide ? '<div>' + text + '</div>' : text}</button>`;
+  }).join('');
+}
+function renderSet(){
+  $('tVal').textContent = temp + '°C';
+  $('dVal').textContent = dur ? dur + ' min' : 'No timer';
+  $('tPresets').innerHTML = T_PRESETS.map(v => `<button class="preset" data-t="${v}" aria-pressed="${v === temp}" ${v < tMin || v > tMax ? 'disabled' : ''}>${v}°</button>`).join('');
+  $('dPresets').innerHTML = D_PRESETS.map(v => `<button class="preset" data-d="${v}" aria-pressed="${v === dur}">${v ? v : 'None'}</button>`).join('');
+  const m = meta(program);
+  $('startTitle').textContent = 'Start · ' + temp + '°C';
+  $('startSub').textContent = (dur ? dur + ' min' : 'No timer') + ' · ' + m.name;
+  $('offSub').textContent = running ? 'Stop programme' : (powerOn ? 'Switch to standby' : 'Already off');
+  store.set('temp', temp); store.set('dur', dur); store.set('program', program);
+}
+function clampTemp(){ temp = Math.min(tMax, Math.max(tMin, Math.round(temp / tStep) * tStep)); }
 
+// ---------- data ----------
 async function loadAppliances(){
   const d = await api('GET', '/homeappliances');
   const ovens = (d.homeappliances || []).filter(a => /oven/i.test(a.type));
-  if(!ovens.length){ say('No oven found on this Home Connect account. Check the oven shows in the Home Connect app.'); return false; }
+  if(!ovens.length){ toast('No oven found on this Home Connect account.', true); return false; }
   if(!ovens.some(o => o.haId === haId)) haId = ovens[0].haId;
   store.set('haId', haId);
-  $('appliance').innerHTML = '';
-  ovens.forEach(o => { const op = new Option(`${o.brand || ''} ${o.name || o.vib || 'Oven'}${o.connected ? '' : ' (offline)'}`.trim(), o.haId); $('appliance').add(op); });
+  $('appliance').innerHTML = ovens.map(o => `<option value="${esc(o.haId)}">${esc((o.brand ? o.brand + ' ' : '') + (o.name || 'Oven'))}${o.connected ? '' : ' (offline)'}</option>`).join('');
   $('appliance').value = haId;
-  $('picker').classList.toggle('hidden', ovens.length < 2);
+  $('pickerWrap').classList.toggle('hidden', ovens.length < 2);
   const cur = ovens.find(o => o.haId === haId);
-  $('title').textContent = cur?.name || 'Oven';
+  $('ovenName').textContent = ((cur?.brand || 'Neff') + ' ' + (cur?.type || 'oven')).toLowerCase().replace(/^./, c => c.toUpperCase());
   return true;
 }
-
 async function loadPrograms(){
-  let keys = [];
-  try { const d = await api('GET', `/homeappliances/${haId}/programs/available`); keys = (d.programs || []).map(p => ({key:p.key, name:p.name})); } catch { }
-  if(!keys.length) keys = DEFAULT_PROGRAMS.map(k => ({key:k}));
-  const sel = $('program'); sel.innerHTML = '';
-  keys.forEach(p => sel.add(new Option(NAMES[p.key] || p.name || short(p.key), p.key)));
-  const last = store.get('program'); if(last && keys.some(p => p.key === last)) sel.value = last;
-  loadTempRange();
+  try { const d = await api('GET', `/homeappliances/${haId}/programs/available`); programs = (d.programs || []).map(p => ({key:p.key, name:p.name})); } catch { programs = []; }
+  const keys = (programs.length ? programs : DEFAULT_KEYS.map(key => ({key}))).map(p => p.key);
+  if(!keys.includes(program)) program = keys.includes(P+'TopBottomHeating') ? P+'TopBottomHeating' : keys[0];
+  renderModes(); await loadLimits();
 }
-async function loadTempRange(){
+async function loadLimits(){
+  const m = meta(program);
+  const cached = limits[program];
+  tMin = cached?.min ?? 30; tMax = cached?.max ?? m.max ?? 275; tStep = cached?.step ?? 5;
+  clampTemp(); renderSet();
   try {
-    const d = await api('GET', `/homeappliances/${haId}/programs/available/${$('program').value}`);
+    const d = await api('GET', `/homeappliances/${haId}/programs/available/${program}`);
     const o = (d.options || []).find(x => x.key === 'Cooking.Oven.Option.SetpointTemperature');
-    if(o?.constraints){ tMin = o.constraints.min ?? tMin; tMax = o.constraints.max ?? tMax; tStep = o.constraints.stepsize || tStep; }
-    temp = Math.min(tMax, Math.max(tMin, temp)); renderTemp();
-    $('fast').closest('label').classList.toggle('hidden', !(d.options || []).some(x => x.key === 'Cooking.Oven.Option.FastPreHeat'));
+    if(o?.constraints){ limits[program] = {min:o.constraints.min, max:o.constraints.max, step:o.constraints.stepsize || 5}; store.set('limits', limits); tMin = limits[program].min ?? tMin; tMax = limits[program].max ?? tMax; tStep = limits[program].step; }
+    $('fastWrap').classList.toggle('hidden', !(d.options || []).some(x => x.key === 'Cooking.Oven.Option.FastPreHeat'));
+    clampTemp(); renderSet(); renderModes();
   } catch {}
 }
-
-async function refresh(){
+async function refresh(manual){
   if(!haId || busy) return;
+  $('refreshBtn').classList.add('spin');
   try {
     const st = await api('GET', `/homeappliances/${haId}/status`);
-    const s = Object.fromEntries((st.status || []).map(x => [x.key, x]));
-    let set = {}; try { const se = await api('GET', `/homeappliances/${haId}/settings`); set = Object.fromEntries((se.settings || []).map(x => [x.key, x])); } catch {}
+    const s = Object.fromEntries((st.status || []).map(x => [x.key, x.value]));
+    let set = {}; try { const se = await api('GET', `/homeappliances/${haId}/settings`); set = Object.fromEntries((se.settings || []).map(x => [x.key, x.value])); } catch {}
     let active = null; try { active = await api('GET', `/homeappliances/${haId}/programs/active`); } catch {}
-    const op = short(s['BSH.Common.Status.OperationState']?.value);
-    const door = short(s['BSH.Common.Status.DoorState']?.value);
-    const remote = s['BSH.Common.Status.RemoteControlStartAllowed']?.value;
-    const cur = s['Cooking.Oven.Status.CurrentCavityTemperature']?.value;
-    const power = short(set['BSH.Common.Setting.PowerState']?.value);
-    const running = !!active?.key;
-    const opts = Object.fromEntries((active?.options || []).map(x => [x.key, x.value]));
-    $('curTemp').textContent = cur != null ? Math.round(cur) + '°' : (running && opts['Cooking.Oven.Option.SetpointTemperature'] ? opts['Cooking.Oven.Option.SetpointTemperature'] + '°' : (power === 'On' ? 'On' : 'Off'));
-    let line = running ? (NAMES[active.key] || short(active.key)) + (opts['Cooking.Oven.Option.SetpointTemperature'] ? ' at ' + opts['Cooking.Oven.Option.SetpointTemperature'] + '°C' : '') : (op || power || 'Idle');
-    const rem = opts['BSH.Common.Option.RemainingProgramTime'];
-    if(running && rem) line += ' · ' + Math.ceil(rem/60) + ' min left';
-    $('stateLine').textContent = line;
-    $('window').classList.toggle('on', running);
+    const op = tail(s['BSH.Common.Status.OperationState']);
+    const door = tail(s['BSH.Common.Status.DoorState']);
+    const remote = s['BSH.Common.Status.RemoteControlStartAllowed'];
+    const cur = s['Cooking.Oven.Status.CurrentCavityTemperature'];
+    powerOn = tail(set['BSH.Common.Setting.PowerState']) === 'On';
+    running = !!active?.key;
+    const o = Object.fromEntries((active?.options || []).map(x => [x.key, x.value]));
+    const target = o['Cooking.Oven.Option.SetpointTemperature'];
+    const rem = o['BSH.Common.Option.RemainingProgramTime'], el = o['BSH.Common.Option.ElapsedProgramTime'], pct = o['BSH.Common.Option.ProgramProgress'];
+    $('curTemp').innerHTML = (cur != null ? Math.round(cur) : (target ?? '--')) + '<sup>°C</sup>';
+    let title, sub = '';
+    if(running){
+      title = meta(active.key, active.name).name;
+      sub = [target ? (cur != null && cur < target - 3 ? 'Heating to ' : 'At ') + target + '°C' : '', rem ? Math.ceil(rem / 60) + ' min left' : ''].filter(Boolean).join(' · ');
+    } else if(op === 'DelayedStart'){ title = 'Delayed start'; }
+    else if(op === 'Finished'){ title = 'Finished'; sub = 'Open the door to clear'; }
+    else { title = powerOn ? 'On' : 'Off'; sub = powerOn ? 'Ready' : ''; }
+    $('stateLine').innerHTML = esc(title) + (sub ? `<small>${esc(sub)}</small>` : '');
+    const p = pct ?? (rem && el ? Math.round(100 * el / (el + rem)) : null);
+    $('progress').classList.toggle('hidden', !(running && p != null));
+    $('progressBar').style.width = (p || 0) + '%';
+    $('status').classList.toggle('on', running);
+    const now = new Date(), hhmm = now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
     const chips = [];
-    if(door) chips.push([`Door ${door.toLowerCase()}`, door === 'Open' ? 'bad' : '']);
-    if(remote != null) chips.push([remote ? 'Remote Start on' : 'Remote Start off', remote ? 'ok' : 'bad']);
-    if(op && running) chips.push([op, '']);
-    $('chips').innerHTML = '';
-    chips.forEach(([t,c]) => { const el = document.createElement('span'); el.className = 'chip ' + c; el.textContent = t; $('chips').append(el); });
-    $('powerBtn').textContent = power === 'On' ? 'Turn off' : 'Turn on';
-    $('powerBtn').dataset.on = power === 'On' ? '1' : '';
-    $('stopBtn').disabled = !running;
-    if(remote === false) say('Remote Start is off. Press the Remote Start button on the oven to allow starting from your phone.', 'info');
-    else if($('msg').classList.contains('info')) say('');
-  } catch(e){ if(e.message !== 'auth') say(explain(e)); }
+    if(door) chips.push([door === 'Open' ? 'Door open' : 'Door closed', door === 'Open' ? 'warn' : 'ok']);
+    if(remote != null) chips.push([remote ? 'Remote start allowed' : 'Remote start off', remote ? 'ok' : 'warn']);
+    chips.push(['Checked ' + hhmm, 'muted']);
+    $('chips').innerHTML = chips.map(([t, c]) => `<span class="chip ${c}">${c === 'muted' ? '' : '<i class="dot"></i>'}${esc(t)}</span>`).join('');
+    $('offBtn').disabled = !running && !powerOn;
+    renderSet();
+    if(manual && remote === false) toast('Remote start is off. Press Remote Start on the oven to allow starting from your phone.');
+  } catch(e){ if(e.message !== 'auth') toast(explain(e), true); }
+  finally { $('refreshBtn').classList.remove('spin'); }
 }
-
-async function act(fn, okMsg){
-  busy = true; document.querySelectorAll('main button').forEach(b => b.disabled = true);
-  try { await fn(); say(okMsg, 'info'); setTimeout(() => { if($('msg').textContent === okMsg) say(''); }, 4000); }
-  catch(e){ if(e.message !== 'auth') say(explain(e)); }
-  finally { busy = false; document.querySelectorAll('main button').forEach(b => b.disabled = false); setTimeout(refresh, 1500); }
+async function act(fn, ok){
+  busy = true; $('startBtn').disabled = $('offBtn').disabled = true;
+  try { await fn(); toast(ok); }
+  catch(e){ if(e.message !== 'auth') toast(explain(e), true); }
+  finally { busy = false; $('startBtn').disabled = false; setTimeout(() => refresh(), 1500); }
 }
-
 function startPoll(){ clearInterval(pollTimer); pollTimer = setInterval(() => { if(!document.hidden) refresh(); }, 30000); }
-
-function signedOut(text){ store.set('tok', null); clearInterval(pollTimer); $('clientId').value = store.get('clientId') || ''; show(['setup']); if(text) say(text); }
-
+function signedOut(text){ store.set('tok', null); clearInterval(pollTimer); $('clientId').value = store.get('clientId') || ''; show(['setup']); if(text) toast(text, true); }
 async function boot(){
   if(!store.get('tok')){ signedOut(); return; }
+  show(['control','bar']); renderModes(); renderSet();
   try {
-    if(!(await loadAppliances())) { show(['control','refreshBtn']); return; }
-    show(['control','refreshBtn'].concat($('picker').classList.contains('hidden') ? [] : ['picker']));
+    if(!(await loadAppliances())) return;
     await loadPrograms(); await refresh(); startPoll();
-  } catch(e){ if(e.message !== 'auth') say(explain(e)); }
+  } catch(e){ if(e.message !== 'auth') toast(explain(e), true); }
 }
 
 // ---------- events ----------
 $('signInBtn').addEventListener('click', signIn);
 $('cancelDevice').addEventListener('click', () => { deviceAbort = true; show(['setup']); });
-$('refreshBtn').addEventListener('click', refresh);
+$('refreshBtn').addEventListener('click', () => refresh(true));
 $('appliance').addEventListener('change', e => { haId = e.target.value; store.set('haId', haId); boot(); });
-$('program').addEventListener('change', e => { store.set('program', e.target.value); loadTempRange(); });
-$('tDown').addEventListener('click', () => { temp = Math.max(tMin, temp - tStep); renderTemp(); });
-$('tUp').addEventListener('click', () => { temp = Math.min(tMax, temp + tStep); renderTemp(); });
-$('powerBtn').addEventListener('click', () => {
-  const on = !$('powerBtn').dataset.on;
-  act(() => api('PUT', `/homeappliances/${haId}/settings/BSH.Common.Setting.PowerState`, {key:'BSH.Common.Setting.PowerState', value: on ? 'BSH.Common.EnumType.PowerState.On' : 'BSH.Common.EnumType.PowerState.Standby'}), on ? 'Oven switched on.' : 'Oven switched off.');
-});
-$('stopBtn').addEventListener('click', () => act(() => api('DELETE', `/homeappliances/${haId}/programs/active`), 'Stopped.'));
+$('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if(!b) return; program = b.dataset.key; renderModes(); loadLimits(); });
+$('tPresets').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if(b){ temp = +b.dataset.t; renderSet(); } });
+$('dPresets').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if(b){ dur = +b.dataset.d; renderSet(); } });
+$('tDown').addEventListener('click', () => { temp -= tStep; clampTemp(); renderSet(); });
+$('tUp').addEventListener('click', () => { temp += tStep; clampTemp(); renderSet(); });
+$('dDown').addEventListener('click', () => { dur = Math.max(0, dur - 5); renderSet(); });
+$('dUp').addEventListener('click', () => { dur = Math.min(600, dur + 5); renderSet(); });
 $('startBtn').addEventListener('click', () => {
-  const key = $('program').value; store.set('program', key);
   const options = [{key:'Cooking.Oven.Option.SetpointTemperature', value:temp, unit:'°C'}];
-  const mins = parseInt($('dur').value, 10);
-  if(mins > 0) options.push({key:'BSH.Common.Option.Duration', value:mins*60, unit:'seconds'});
-  if($('fast').checked && !$('fast').closest('label').classList.contains('hidden')) options.push({key:'Cooking.Oven.Option.FastPreHeat', value:true});
-  act(() => api('PUT', `/homeappliances/${haId}/programs/active`, {key, options}), `Started ${NAMES[key] || short(key)} at ${temp}°C.`);
+  if(dur > 0) options.push({key:'BSH.Common.Option.Duration', value:dur * 60, unit:'seconds'});
+  if($('fast').checked && !$('fastWrap').classList.contains('hidden')) options.push({key:'Cooking.Oven.Option.FastPreHeat', value:true});
+  act(() => api('PUT', `/homeappliances/${haId}/programs/active`, {key:program, options}), `Started ${meta(program).name} at ${temp}°C.`);
 });
+$('offBtn').addEventListener('click', () => act(async () => {
+  if(running) await api('DELETE', `/homeappliances/${haId}/programs/active`);
+  try { await api('PUT', `/homeappliances/${haId}/settings/BSH.Common.Setting.PowerState`, {key:'BSH.Common.Setting.PowerState', value:'BSH.Common.EnumType.PowerState.Standby'}); } catch(e){ if(!running) throw e; }
+}, 'Oven turned off.'));
 $('signOutBtn').addEventListener('click', () => { store.set('haId', null); signedOut(''); });
 document.addEventListener('visibilitychange', () => { if(!document.hidden && store.get('tok')) refresh(); });
 
-renderTemp();
 boot();
 }
 </script>
