@@ -80,7 +80,7 @@ h2{font-size:14px;font-weight:600;margin:12px 2px 7px;color:var(--mute)}
 .value{font-size:19px;font-weight:600;letter-spacing:-.02em;text-align:center;flex:1;white-space:nowrap}
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .preset{height:34px;border-radius:10px;background:var(--raised);font-size:13px;font-weight:500;border:1px solid transparent}
-.preset[aria-pressed=true]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.preset[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:600}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-top:8px}
 .toggle div b{display:block;font-weight:600;font-size:14px}.toggle div span{font-size:12px;color:var(--mute)}
 .switch{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:var(--line2);position:relative;flex:none;margin:0;transition:background .2s}
@@ -117,6 +117,10 @@ select.input{appearance:none;-webkit-appearance:none}
 .picker{margin-top:12px}
 .foot{display:flex;justify-content:center;margin-top:8px}
 .foot button{color:var(--faint);font-size:14px;height:40px;padding:0 12px}
+/* yellow borders on buttons */
+.mode,.preset,.round,.pill-btn,.act.go{border:1.5px solid var(--amber)}
+.preset:disabled{border-color:var(--line2)}
+.act.off{border:1.5px solid var(--red)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
