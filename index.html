@@ -273,7 +273,7 @@ const meta = (key, apiName) => { const m = MODES[tail(key)]; return m ? {name:m[
 
 const T_PRESETS = [140,160,180,200,220,250];
 const D_PRESETS = [0,15,30,45,60,90];
-let programs = [], program = P+'HotAir', limits = store.get('limits') || {};
+let reported = [], programs = [], program = P+'HotAir', limits = store.get('limits') || {};
 let temp = store.get('temp') || 180, dur = 0, tMin = 30, tMax = 275, tStep = 5;
 let haId = store.get('haId'), pollTimer = null, deviceAbort = false, busy = false, running = false, powerOn = false, toastTimer;
 
@@ -336,7 +336,7 @@ async function api(method, path, body){
   return j.data || {};
 }
 const explain = e => {
-  if(e.status === 409 || /RemoteStart|remote/i.test((e.key||'') + e.message)) return e.message + ' Press Remote Start on the oven, then try again.';
+  if(/RemoteStart|remote/i.test((e.key||'') + e.message)) return 'Remote Start is off. Press Remote Start on the oven, then try again.';
   if(e.status === 429) return 'Home Connect is limiting requests. Wait a minute and try again.';
   return e.message;
 };
@@ -383,6 +383,7 @@ async function loadAppliances(){
 async function loadPrograms(){
   try { const d = await api('GET', `/homeappliances/${haId}/programs/available`); programs = (d.programs || []).map(p => ({key:p.key, name:p.name})); } catch { programs = []; }
   // CircoTherm always first, even if the oven leaves it out of its list
+  reported = programs.map(p => p.key);
   if(programs.length){ programs = programs.filter(p => p.key !== P+'HotAir'); programs.unshift({key:P+'HotAir'}); }
   const keys = (programs.length ? programs : DEFAULT_KEYS.map(key => ({key}))).map(p => p.key);
   if(!keys.includes(program)) program = keys[0];
@@ -477,7 +478,21 @@ $('startBtn').addEventListener('click', () => {
   const options = [{key:'Cooking.Oven.Option.SetpointTemperature', value:temp, unit:'°C'}];
   if(dur > 0) options.push({key:'BSH.Common.Option.Duration', value:dur * 60, unit:'seconds'});
   if($('fast').checked && !$('fastWrap').classList.contains('hidden')) options.push({key:'Cooking.Oven.Option.FastPreHeat', value:true});
-  act(() => api('PUT', `/homeappliances/${haId}/programs/active`, {key:program, options}), `Started ${meta(program).name} at ${temp}°C.`);
+  const name = meta(program).name;
+  act(async () => {
+    const start = () => api('PUT', `/homeappliances/${haId}/programs/active`, {key:program, options});
+    try { await start(); return; } catch(e){ if(/RemoteStart|remote/i.test((e.key||'') + e.message) || e.message === 'auth') throw e; }
+    // Some ovens only accept a programme once they're switched on: wake it and try again
+    if(!powerOn){
+      try { await api('PUT', `/homeappliances/${haId}/settings/BSH.Common.Setting.PowerState`, {key:'BSH.Common.Setting.PowerState', value:'BSH.Common.EnumType.PowerState.On'}); } catch {}
+      await new Promise(r => setTimeout(r, 2500));
+    }
+    try { await start(); }
+    catch(e){
+      if(reported.length && !reported.includes(program)) throw new Error(`Your oven doesn't accept ${name} through Home Connect. Pick another mode.`);
+      throw new Error(`The oven wouldn't start ${name} at ${temp}°C. Check the oven shows Remote Start, then try again. (${e.message})`);
+    }
+  }, `Started ${name} at ${temp}°C.`);
 });
 $('offBtn').addEventListener('click', () => act(async () => {
   if(running) await api('DELETE', `/homeappliances/${haId}/programs/active`);
