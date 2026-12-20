@@ -98,7 +98,8 @@ h2{font-size:14px;font-weight:600;margin:12px 2px 7px;color:var(--mute)}
 
 /* toast */
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 100px);max-width:588px;margin:0 auto;padding:13px 16px;border-radius:16px;background:#2a2622;border:1px solid var(--line2);font-size:14.5px;z-index:6;box-shadow:0 10px 30px #0008}
-.toast.err{background:#3a1b18;border-color:#5e2a25}
+.toast.err{background:#3a1b18;border-color:#5e2a25;cursor:pointer}
+.toast.err::after{content:"Tap to close";display:block;font-size:12px;opacity:.6;margin-top:4px}
 
 /* sign-in */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:24px 20px;margin-top:8vh}
@@ -277,7 +278,7 @@ let temp = store.get('temp') || 180, dur = 0, tMin = 30, tMax = 275, tStep = 5;
 let haId = store.get('haId'), pollTimer = null, deviceAbort = false, busy = false, running = false, powerOn = false, toastTimer;
 
 function show(ids){ ['setup','device','control','bar'].forEach(i => $(i).classList.toggle('hidden', !ids.includes(i))); }
-function toast(text, err){ clearTimeout(toastTimer); const t = $('toast'); if(!text){ t.classList.add('hidden'); return; } t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); toastTimer = setTimeout(() => t.classList.add('hidden'), err ? 7000 : 3500); }
+function toast(text, err){ clearTimeout(toastTimer); const t = $('toast'); if(!text){ t.classList.add('hidden'); return; } t.textContent = text; t.className = 'toast' + (err ? ' err' : ''); if(!err) toastTimer = setTimeout(() => t.classList.add('hidden'), 3500); }
 
 // ---------- auth ----------
 async function form(path, params){
@@ -461,6 +462,7 @@ async function boot(){
 
 // ---------- events ----------
 $('signInBtn').addEventListener('click', signIn);
+$('toast').addEventListener('click', () => $('toast').classList.add('hidden'));
 $('cancelDevice').addEventListener('click', () => { deviceAbort = true; show(['setup']); });
 $('refreshBtn').addEventListener('click', () => refresh(true));
 $('appliance').addEventListener('change', e => { haId = e.target.value; store.set('haId', haId); boot(); });
