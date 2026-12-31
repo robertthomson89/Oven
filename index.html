@@ -202,7 +202,7 @@ select.input{appearance:none;-webkit-appearance:none}
     <input type="checkbox" class="switch" id="fast">
   </label>
 
-  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 11</span></div>
+  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 12</span></div>
 </main>
 
 <div class="bar hidden" id="bar">
@@ -399,6 +399,8 @@ async function loadLimits(){
     const d = await api('GET', `/homeappliances/${haId}/programs/available/${program}`);
     const o = (d.options || []).find(x => x.key === 'Cooking.Oven.Option.SetpointTemperature');
     if(o?.constraints){ limits[program] = {min:o.constraints.min, max:o.constraints.max, step:o.constraints.stepsize || 5}; store.set('limits', limits); tMin = limits[program].min ?? tMin; tMax = limits[program].max ?? tMax; tStep = limits[program].step; }
+    const dOpt = (d.options || []).find(x => x.key === 'BSH.Common.Option.Duration');
+    if(dOpt?.constraints?.max){ limits[program] = {...(limits[program] || {}), dmax:dOpt.constraints.max}; store.set('limits', limits); }
     $('fastWrap').classList.toggle('hidden', !(d.options || []).some(x => x.key === 'Cooking.Oven.Option.FastPreHeat'));
     clampTemp(); renderSet(); renderModes();
   } catch {}
@@ -424,7 +426,7 @@ async function refresh(manual){
     let title, sub = '';
     if(running){
       title = meta(active.key, active.name).name;
-      sub = [target ? (cur != null && cur < target - 3 ? 'Heating to ' : 'At ') + target + '°C' : '', rem ? Math.ceil(rem / 60) + ' min left' : ''].filter(Boolean).join(' · ');
+      sub = [target ? (cur != null && cur < target - 3 ? 'Heating to ' : 'At ') + target + '°C' : '', rem ? (rem > 5400 ? Math.floor(rem / 3600) + ' h ' + Math.ceil((rem % 3600) / 60) + ' min left' : Math.ceil(rem / 60) + ' min left') : ''].filter(Boolean).join(' · ');
     } else if(op === 'DelayedStart'){ title = 'Delayed start'; }
     else if(op === 'Finished'){ title = 'Finished'; sub = 'Open the door to clear'; }
     else { title = powerOn ? 'On' : 'Off'; sub = powerOn ? 'Ready' : ''; }
@@ -477,7 +479,9 @@ $('dDown').addEventListener('click', () => { dur = Math.max(0, dur - 5); renderS
 $('dUp').addEventListener('click', () => { dur = Math.min(600, dur + 5); renderSet(); });
 $('startBtn').addEventListener('click', () => {
   const options = [{key:'Cooking.Oven.Option.SetpointTemperature', value:temp, unit:'°C'}];
-  if(dur > 0) options.push({key:'BSH.Common.Option.Duration', value:dur * 60, unit:'seconds'});
+  // "No timer" still sends a time: without one the oven uses its own 1-minute default. 4 hours is a safety cut-off.
+  const dmax = limits[program]?.dmax || 86340;
+  options.push({key:'BSH.Common.Option.Duration', value:Math.min(dmax, dur > 0 ? dur * 60 : 4 * 3600), unit:'seconds'});
   if($('fast').checked && !$('fastWrap').classList.contains('hidden')) options.push({key:'Cooking.Oven.Option.FastPreHeat', value:true});
   const name = meta(program).name;
   act(async () => {
