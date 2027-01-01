@@ -124,10 +124,19 @@ select.input{appearance:none;-webkit-appearance:none}
 .mode,.preset,.round,.pill-btn,.act.go,.dial{border:1.5px solid var(--amber)}
 .preset:disabled{border-color:var(--line2)}
 .act.off{border:1.5px solid var(--red)}
+/* keep portrait on a phone turned sideways (iOS ignores orientation locks) */
+html.rot,html.rot body{overflow:hidden;height:100%}
+html.rot body{padding:0;max-width:none}
+html.rot #app{position:fixed;top:0;left:0;width:100vh;height:100vw;overflow:hidden;background:var(--bg);transform-origin:0 0}
+html.rot #scroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 110px;max-width:620px;margin:0 auto}
+html.rot .bar,html.rot .toast{position:absolute}
+html.rot-cw #app{transform:translate(100vw,0) rotate(90deg)}
+html.rot-ccw #app{transform:translate(0,100vh) rotate(-90deg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="app"><div id="scroll">
 
 <!-- Sign in -->
 <section id="setup" class="panel hidden">
@@ -203,9 +212,10 @@ select.input{appearance:none;-webkit-appearance:none}
     <input type="checkbox" class="switch" id="fast">
   </label>
 
-  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 13</span></div>
+  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 14</span></div>
 </main>
 
+</div>
 <div class="bar hidden" id="bar">
   <div class="bar-in">
     <button class="act go" id="startBtn"><b id="startTitle">Start · 180°C</b><span id="startSub">30 min · Top/bottom heat</span></button>
@@ -214,7 +224,26 @@ select.input{appearance:none;-webkit-appearance:none}
 </div>
 
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+</div>
 
+<script>
+{
+  // Phones only: if turned to landscape, rotate the page back so it stays portrait.
+  // Big landscape screens (tablets, displays) are left alone.
+  const fix = () => {
+    const h = document.documentElement;
+    const ang = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0);
+    const sideways = Math.abs(ang) === 90 || ang === 270;
+    const phone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 500;
+    h.classList.remove('rot','rot-cw','rot-ccw');
+    if(sideways && phone) h.classList.add('rot', (ang === 90) ? 'rot-ccw' : 'rot-cw');
+  };
+  fix();
+  addEventListener('orientationchange', () => setTimeout(fix, 50));
+  addEventListener('resize', fix);
+  screen.orientation?.addEventListener?.('change', fix);
+}
+</script>
 <script>
 {
 const API = 'https://api.home-connect.com';
