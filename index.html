@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,7 +28,8 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 104px);max-width:620px;margin:0 auto}
 button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 button:disabled{opacity:.4;cursor:default}
 .hidden{display:none!important}
@@ -78,7 +79,7 @@ h2{font-size:14px;font-weight:600;margin:12px 2px 7px;color:var(--mute)}
 .stepper{display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px}
 .round{width:36px;height:36px;border-radius:50%;background:var(--raised);border:1px solid var(--line2);display:grid;place-items:center;flex:none}
 .round svg{width:15px;height:15px}
-.value{font-size:19px;font-weight:600;letter-spacing:-.02em;text-align:center;flex:1;white-space:nowrap}
+.value{font-size:19px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;text-align:center;flex:1;white-space:nowrap}
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .preset{height:34px;border-radius:10px;background:var(--raised);font-size:13px;font-weight:500;border:1px solid transparent}
 .preset[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:600}
@@ -202,7 +203,7 @@ select.input{appearance:none;-webkit-appearance:none}
     <input type="checkbox" class="switch" id="fast">
   </label>
 
-  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 12</span></div>
+  <div class="foot"><button id="signOutBtn">Sign out</button><span style="color:var(--faint);font-size:12px;align-self:center">Version 13</span></div>
 </main>
 
 <div class="bar hidden" id="bar">
